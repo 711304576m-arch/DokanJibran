@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>دكان جبران العارضه البرحه</title>
+<style>
+:root{--gold:#f4c542;--bg:#090909;--panel:#171717;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111,#050505 65%);color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 16px;text-align:center;background:#050505;border-bottom:2px solid var(--gold)}
+.crown{font-size:35px}h1{color:var(--gold);margin:8px 0;font-size:25px}header p{margin:6px;color:#ddd}
+.wrap{max-width:900px;margin:auto;padding:14px}.hero{background:linear-gradient(135deg,#242016,#080808);border:1px solid var(--gold);border-radius:18px;padding:18px;text-align:center;margin-bottom:14px}
+.hero h2{margin:0;color:#ffdc70}.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+button,.btn{border:1px solid var(--gold);background:#17130a;color:#ffe28a;border-radius:12px;padding:11px 14px;font-weight:bold;cursor:pointer}
+section{background:#111;border:1px solid #4b3b16;border-radius:16px;padding:14px;margin:14px 0}
+h3{color:var(--gold);margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.item{background:#1c1c1c;border:1px solid #514018;border-radius:13px;padding:12px;text-align:center}
+.item strong{display:block;min-height:38px}.price{color:#ffdf67;font-size:18px;margin:7px}
+.item button{width:100%;padding:8px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #67501d;background:#080808;color:#fff;margin:6px 0;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#bbb;font-size:13px}
+footer{text-align:center;padding:20px;color:#bbb;border-top:1px solid #6b531b}footer b{color:var(--gold)}
+#cartList{line-height:2}.total{font-size:20px;color:#ffe17a}
+@media(max-width:480px){.row{grid-template-columns:1fr}h1{font-size:21px}}
+</style></head><body>
+<header><div class="crown">♛</div><h1>دكان جبران العارضه البرحه</h1><p>صاحب الدكان: جبران عطاء</p><p>جودة • ثقة • أسعار مناسبة</p></header>
+<main class="wrap">
+<div class="hero"><h2>أهلاً وسهلاً بكم في دكان جبران</h2><p>اختَر احتياجاتك وأرسل طلبك مباشرة عبر واتساب</p>
+<div class="chips"><button onclick="document.querySelector('#products').scrollIntoView()">🛍️ المنتجات</button><button onclick="document.querySelector('#services').scrollIntoView()">⚡ الخدمات</button><button onclick="document.querySelector('#order').scrollIntoView()">🧺 اطلب مشترياتك</button></div></div>
+<section id="products"><h3>🛒 المنتجات والأسعار</h3><div class="grid" id="grid"></div><p class="muted">الأسعار بالريال اليمني، وتُحدّث من قبل صاحب الدكان عند تغيّرها.</p></section>
+<section><h3>🧾 سلة مشترياتك</h3><div id="cartList">السلة فارغة حالياً.</div><p class="total" id="total">الإجمالي: 0 ريال</p><button onclick="clearCart()">إفراغ السلة</button></section>
+<section id="services"><h3>⚡ خدمات الدكان</h3><div class="grid"><div class="item"><strong>الشحن الفوري</strong><p>خدمة شحن رصيد حسب الشبكة والمبلغ المتاح</p></div><div class="item"><strong>الدفع عبر محفظة جيب</strong><p>رقم المحفظة:</p><div class="price">713956476</div></div><div class="item"><strong>طلب جعالة أو مشتريات</strong><p>أرسل قائمة احتياجاتك وسنتواصل لتأكيدها</p></div></div></section>
+<section id="order"><h3>📦 إرسال طلب شراء</h3><input id="customer" placeholder="اسم العميل" required><input id="phone" placeholder="رقم الهاتف للتواصل"><textarea id="notes" rows="3" placeholder="تفاصيل الطلب أو مشتريات إضافية"></textarea><label>طريقة الدفع</label><select id="payment"><option>عند الاستلام (تأكيد مع الدكان)</option><option>محفظة جيب - 713956476</option></select><button style="width:100%" onclick="sendOrder()">إرسال الطلب عبر واتساب</button><p class="muted">لا يتم خصم أو تحويل الأموال تلقائياً. يرجى تأكيد الطلب والمبلغ مع صاحب الدكان قبل الدفع.</p></section>
+<section><h3>📍 معلومات الدكان</h3><p>اسم الدكان: دكان جبران العارضه البرحه</p><p>صاحب الدكان: جبران عطاء</p><p>محفظة جيب: 713956476</p></section>
+</main><footer>تطوير وبرمجة<br><b>المصمم مهند صدام الهمداني للدعاية والإعلان</b><br>770436847</footer>
+<script>
+const products=[
+["بثك",50],["طرزان",50],["زعقه",50,"50 أو 100"],["اندومي",200],["بثك سالم",50],["شطة",50],["ثوار امراتي صنم",100],["بسكوت سامو",50,"50 أو 100"],["ابو عود",50],["شكلت",10],["لبان",10],["لبان بل موز",50],["بثك حار نار",50],["عصير صغير",100],["دلسي راندا",100],["بثك ضيافه",50],["شكلاته",100,"50 أو 100"],["كروت شبكة المنتصر",200]];
+let cart=[];
+const grid=document.getElementById('grid');
+products.forEach((p,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<strong>${p[0]}</strong><div class="price">${p[1]} ريال</div>${p[2]?`<small>${p[2]} ريال حسب النوع</small>`:''}<button onclick="add(${i})">أضف للسلة</button>`;grid.appendChild(d)});
+function add(i){cart.push(i);renderCart()}
+function clearCart(){cart=[];renderCart()}
+function renderCart(){let el=document.getElementById('cartList');if(!cart.length){el.textContent='السلة فارغة حالياً.'}else{let counts={};cart.forEach(i=>counts[i]=(counts[i]||0)+1);el.innerHTML=Object.keys(counts).map(i=>`${products[i][0]} × ${counts[i]} — ${products[i][1]*counts[i]} ريال`).join('<br>')}let sum=cart.reduce((s,i)=>s+products[i][1],0);document.getElementById('total').textContent='الإجمالي: '+sum+' ريال'}
+function sendOrder(){let name=document.getElementById('customer').value.trim();if(!name){alert('اكتب اسم العميل أولاً');return}let list=cart.map(i=>products[i][0]+' ('+products[i][1]+' ريال)').join('، ')||'طلب مشتريات/جعالة: '+document.getElementById('notes').value;let msg=`طلب جديد من تطبيق دكان جبران%0Aالاسم: ${name}%0Aالهاتف: ${document.getElementById('phone').value}%0Aالطلب: ${list}%0Aتفاصيل: ${document.getElementById('notes').value}%0Aطريقة الدفع: ${document.getElementById('payment').value}%0A${document.getElementById('total').textContent}`;window.open('https://wa.me/967713956476?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank')}
+renderCart();
+</script></body></html>
